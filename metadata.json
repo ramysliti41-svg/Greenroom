@@ -1,0 +1,6 @@
+{
+  "name": "Greenroom",
+  "description": "An iPhone-first music player PWA with Audius streaming, Spotify playlist import, and offline local audio playback.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

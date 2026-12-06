@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Connecting Spotify — Greenroom</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #080a09;
+        color: #f3f7f4;
+        font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+        text-align: center;
+        padding: 24px;
+      }
+      p {
+        color: #98a69e;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <h2>Finishing Spotify connection…</h2>
+      <p>You can close this window if it does not close automatically.</p>
+    </div>
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var code = params.get('code');
+        var state = params.get('state');
+        var error = params.get('error');
+
+        if (window.opener && !window.opener.closed) {
+          window.opener.postMessage(
+            { type: 'GREENROOM_SPOTIFY_AUTH', code: code, state: state, error: error },
+            window.location.origin
+          );
+          window.close();
+        } else {
+          var target = new URL('/', window.location.origin);
+          if (code) target.searchParams.set('spotify_code', code);
+          if (state) target.searchParams.set('spotify_state', state);
+          if (error) target.searchParams.set('spotify_error', error);
+          window.location.replace(target.toString());
+        }
+      })();
+    </script>
+  </body>
+</html>
